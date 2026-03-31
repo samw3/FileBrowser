@@ -1,6 +1,7 @@
 package com.samwashburn.filebrowser
 
 import com.intellij.icons.AllIcons
+import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.ui.tree.StructureTreeModel
@@ -19,6 +20,8 @@ class RemoveFolderAction(
         state.removeFolder(path)
         treeModel.invalidateAsync()
     }
+
+    override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.EDT
 
     override fun update(e: AnActionEvent) {
         e.presentation.isEnabled = findSelectedRootFolder() != null

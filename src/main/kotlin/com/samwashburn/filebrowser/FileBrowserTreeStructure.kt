@@ -60,6 +60,7 @@ class RootFolderNode(
     }
 
     override fun update(presentation: PresentationData) {
+        if (!virtualFile.isValid) return
         presentation.presentableText = virtualFile.name
         presentation.setIcon(AllIcons.Nodes.Folder)
         presentation.tooltip = virtualFile.path
