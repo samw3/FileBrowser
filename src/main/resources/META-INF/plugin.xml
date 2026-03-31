@@ -12,6 +12,6 @@
         <toolWindow id="File Browser"
                     factoryClass="com.samwashburn.filebrowser.FileBrowserToolWindowFactory"
                     anchor="left"
-                    icon="AllIcons.Nodes.Folder"/>
+                    icon="/icons/setCurrentDirectory.svg"/>
     </extensions>
 </idea-plugin>
