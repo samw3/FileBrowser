@@ -9,5 +9,9 @@
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="File Browser"
+                    factoryClass="com.samwashburn.filebrowser.FileBrowserToolWindowFactory"
+                    anchor="left"
+                    icon="AllIcons.Nodes.Folder"/>
     </extensions>
 </idea-plugin>
