@@ -1,10 +1,22 @@
 <idea-plugin>
     <id>com.samwashburn.FileBrowser</id>
-    <name>FileBrowser</name>
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
+    <name>File Browser</name>
+    <vendor>Sam Washburn</vendor>
     <description><![CDATA[
-        Browse external folders in a dedicated tool window. Add any folder from your
-        filesystem and browse its contents in a tree view, similar to the Project view.
+        <h2>File Browser</h2>
+        <p>
+            Browse external folders in a dedicated tool window. CLion and other JetBrains IDEs
+            don't support attaching arbitrary external folders to the Project view — File Browser
+            fills that gap.
+        </p>
+        <h3>Features</h3>
+        <ul>
+            <li>Add any folder from your filesystem to a persistent collection</li>
+            <li>Browse folder contents in a familiar tree view with file-type icons</li>
+            <li>Double-click files to open them directly in the editor</li>
+            <li>Folders persist across IDE restarts (per-project)</li>
+            <li>Works during indexing — no waiting required</li>
+        </ul>
     ]]></description>
     <depends>com.intellij.modules.platform</depends>
 
