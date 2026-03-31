@@ -2,8 +2,6 @@ package com.samwashburn.filebrowser
 
 import com.intellij.ide.util.treeView.AbstractTreeNode
 import com.intellij.ide.util.treeView.NodeRenderer
-import com.intellij.openapi.actionSystem.ActionManager
-import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
@@ -52,18 +50,14 @@ class FileBrowserToolWindowFactory : ToolWindowFactory, DumbAware {
             }
         }.installOn(tree)
 
-        // Toolbar with Add/Remove actions
-        val actionGroup = DefaultActionGroup().apply {
-            add(AddFolderAction(state, treeModel))
-            add(RemoveFolderAction(state, treeModel, tree))
-        }
-        val toolbar = ActionManager.getInstance()
-            .createActionToolbar("FileBrowserToolbar", actionGroup, true)
-        toolbar.targetComponent = tree
+        // Title bar actions (next to the kebab menu)
+        toolWindow.setTitleActions(listOf(
+            AddFolderAction(state, treeModel),
+            RemoveFolderAction(state, treeModel, tree)
+        ))
 
         // Assemble the panel
         val panel = JPanel(BorderLayout())
-        panel.add(toolbar.component, BorderLayout.NORTH)
         panel.add(ScrollPaneFactory.createScrollPane(tree), BorderLayout.CENTER)
 
         val content = toolWindow.contentManager.factory.createContent(panel, null, false)
