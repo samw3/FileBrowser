@@ -5,6 +5,7 @@ import com.intellij.ide.util.treeView.NodeRenderer
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.intellij.openapi.fileEditor.OpenFileDescriptor
+import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.wm.ToolWindow
@@ -20,7 +21,7 @@ import java.awt.event.MouseEvent
 import javax.swing.JPanel
 import javax.swing.tree.TreeSelectionModel
 
-class FileBrowserToolWindowFactory : ToolWindowFactory {
+class FileBrowserToolWindowFactory : ToolWindowFactory, DumbAware {
 
     override fun shouldBeAvailable(project: Project) = true
 
